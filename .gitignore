@@ -1,6 +1,9 @@
 node_modules
-.env
 .vercel
+
+# Private settings (the template is safe to share)
+.env*
+!.env.example
 
 # Private: never upload the real agreement
 data/agreement*
