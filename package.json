@@ -1,14 +1,18 @@
 {
-  "name": "rag-project",
+  "name": "rag-pdf-chatbot",
   "version": "1.0.0",
-  "description": "",
+  "description": "A chatbot that answers questions from a PDF and shows the page each answer came from",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
     "store": "node store.js"
   },
-  "keywords": [],
+  "keywords": [
+    "rag",
+    "pinecone",
+    "groq",
+    "chatbot"
+  ],
   "author": "",
   "license": "ISC",
   "type": "module",
