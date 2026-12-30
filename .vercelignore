@@ -5,3 +5,6 @@ node_modules
 data
 store.js
 docs
+eslint.config.js
+.prettierrc.json
+.prettierignore

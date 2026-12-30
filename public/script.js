@@ -6,7 +6,7 @@ const input = document.getElementById("question");
 const sendButton = document.getElementById("send");
 
 // All messages in this chat
-let history = [];
+const chatHistory = [];
 
 // Adds one message bubble to the page
 function showMessage(role, text) {
@@ -46,7 +46,7 @@ async function sendQuestion(question) {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: question, history: history }),
+      body: JSON.stringify({ question: question, history: chatHistory }),
     });
     const data = await response.json();
 
@@ -54,12 +54,13 @@ async function sendQuestion(question) {
     if (response.ok) {
       answerBubble.textContent = data.answer;
       showSources(data.sources);
-      history.push({ role: "user", text: question });
-      history.push({ role: "assistant", text: data.answer });
+      chatHistory.push({ role: "user", text: question });
+      chatHistory.push({ role: "assistant", text: data.answer });
     } else {
       answerBubble.textContent = data.error;
     }
   } catch (error) {
+    console.error(error);
     answerBubble.textContent = "Could not reach the server. Please try again.";
   }
 

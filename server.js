@@ -16,7 +16,9 @@ app.post("/api/chat", async (req, res) => {
     return res.status(400).json({ error: "Please type a question." });
   }
   if (question.length > 500) {
-    return res.status(400).json({ error: "Please keep it under 500 characters." });
+    return res
+      .status(400)
+      .json({ error: "Please keep it under 500 characters." });
   }
   if (!Array.isArray(history)) {
     return res.status(400).json({ error: "History must be a list." });

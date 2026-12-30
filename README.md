@@ -2,7 +2,7 @@
 
 A chatbot that answers questions from a PDF and shows the page each answer came from. It uses retrieval-augmented generation (RAG): it finds the relevant parts of the document first, then asks a language model to answer from those parts only.
 
-![The chatbot answering a question about the notice period, with the matching text from the document shown below](docs/screenshot.png)
+![The chatbot answering a question about the notice period and a follow-up about probation, each with a page number](docs/screenshot.png)
 
 ## Features
 
@@ -29,13 +29,13 @@ flowchart LR
 
 ## Tech stack
 
-| Part | Technology |
-|---|---|
-| Server | Node.js, Express |
-| Vector search and embeddings | Pinecone with `llama-text-embed-v2` |
-| Language model | `openai/gpt-oss-120b` on Groq, through LangChain |
-| PDF reading | unpdf |
-| Chat page | HTML, CSS, JavaScript |
+| Part                         | Technology                                       |
+| ---------------------------- | ------------------------------------------------ |
+| Server                       | Node.js, Express                                 |
+| Vector search and embeddings | Pinecone with `llama-text-embed-v2`              |
+| Language model               | `openai/gpt-oss-120b` on Groq, through LangChain |
+| PDF reading                  | unpdf                                            |
+| Chat page                    | HTML, CSS, JavaScript                            |
 
 ## Run it yourself
 
@@ -57,6 +57,15 @@ You need Node.js 22 or later, and free [Groq](https://console.groq.com) and [Pin
    ```
 
 To use your own PDF, put it in the `data` folder, set `DOCUMENT` in `.env` to its name without `.pdf`, and run step 4 again. The PDF must contain selectable text. Scanned pages need OCR first.
+
+## Code quality
+
+ESLint checks the code for problems, and Prettier keeps the formatting consistent.
+
+```
+npm run check
+npm run format
+```
 
 ## Project structure
 

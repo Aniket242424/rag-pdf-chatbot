@@ -5,7 +5,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "store": "node store.js"
+    "store": "node store.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "eslint . && prettier --check ."
   },
   "keywords": [
     "rag",
@@ -24,5 +27,11 @@
     "express": "^5.3.0",
     "langchain": "^1.6.16",
     "unpdf": "^3.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

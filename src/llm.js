@@ -1,15 +1,17 @@
-import {ChatGroq} from '@langchain/groq';
-import dotenv from 'dotenv';
+import { ChatGroq } from "@langchain/groq";
+import dotenv from "dotenv";
 dotenv.config();
 
-const llm=new ChatGroq({
-    model: "openai/gpt-oss-120b",
-    temperature:0,
-    apiKey:process.env.GROQ_API_KEY
+const llm = new ChatGroq({
+  model: "openai/gpt-oss-120b",
+  temperature: 0,
+  apiKey: process.env.GROQ_API_KEY,
 });
 
-let getLlmResponse= async(prompt)=>{
-    const aiMsg= await llm.invoke(prompt);
-    return aiMsg.content;
+// Sends a prompt to the LLM and returns its answer as text
+async function getLlmResponse(prompt) {
+  const aiMessage = await llm.invoke(prompt);
+  return aiMessage.content;
 }
- export default  getLlmResponse;
+
+export default getLlmResponse;

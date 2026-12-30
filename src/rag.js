@@ -16,7 +16,11 @@ async function askQuestion(question, history) {
   // Step 2: Find the 5 chunks closest in meaning to the question
   const results = await index.documents.search({
     scoreBy: [
-      { type: "embed", field: "chunk_text", query: lastQuestion + " " + question },
+      {
+        type: "embed",
+        field: "chunk_text",
+        query: lastQuestion + " " + question,
+      },
     ],
     topK: 5,
     includeFields: ["chunk_text", "page"],
@@ -26,7 +30,8 @@ async function askQuestion(question, history) {
   let context = "";
   const sources = [];
   for (const match of results.matches) {
-    context = context + "[Page " + match.page + "] " + match.chunk_text + "\n\n";
+    context =
+      context + "[Page " + match.page + "] " + match.chunk_text + "\n\n";
     sources.push({ page: match.page, text: match.chunk_text });
   }
 

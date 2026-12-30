@@ -17,7 +17,10 @@ for (let i = 0; i < pages.length; i++) {
   const lines = pages[i].split("\n");
 
   for (let start = 0; start < lines.length; start = start + 6) {
-    const chunk = lines.slice(start, start + 8).join("\n").trim();
+    const chunk = lines
+      .slice(start, start + 8)
+      .join("\n")
+      .trim();
     if (chunk !== "") {
       documents.push({
         _id: "chunk-" + documents.length,
