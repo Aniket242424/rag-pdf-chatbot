@@ -1,0 +1,6 @@
+# Files that must not be uploaded to Vercel
+node_modules
+.env
+.vercel
+data
+store.js

@@ -1,0 +1,6 @@
+node_modules
+.env
+.vercel
+
+# Private: never upload the real agreement
+data/agreement*
